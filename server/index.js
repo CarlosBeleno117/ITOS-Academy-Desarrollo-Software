@@ -9,6 +9,7 @@ const bcrypt = require('bcryptjs');
 require('dotenv').config();
 
 const connection = require('./db');
+const EvaluacionResultado = require('./services/EvaluacionResultado');
 
 const app = express();
 
@@ -5378,24 +5379,16 @@ app.post('/api/evaluaciones/:evaluacionId/responder', (req, res) => {
             });
           }
 
-          let correctas = 0;
+          const evaluacionResultado = new EvaluacionResultado(
+            preguntas,
+            respuestas,
+            evaluacion.puntaje_minimo
+          );
 
-          preguntas.forEach((pregunta) => {
-            const respuestaUsuario = respuestas.find(
-              (r) => Number(r.pregunta_id) === Number(pregunta.id)
-            );
+          const resultado = evaluacionResultado.obtenerResultado();
 
-            if (
-              respuestaUsuario &&
-              respuestaUsuario.respuesta === pregunta.respuesta_correcta
-            ) {
-              correctas++;
-            }
-          });
-
-          const puntaje = (correctas / preguntas.length) * 100;
-          const estadoResultado =
-            puntaje >= evaluacion.puntaje_minimo ? 'Aprobado' : 'No aprobado';
+          const puntaje = resultado.puntaje;
+          const estadoResultado = resultado.estado;
 
           const sqlIntento = `
             SELECT COUNT(*) AS total
