@@ -935,7 +935,7 @@ async function handleSubmitCurso(e) {
 
     if (!curso.materiales_revisados && Number(curso.porcentaje_avance || 0) < 50) {
       setMensaje(
-        "Para presentar la evaluación primero debes revisar los materiales del curso."
+        "Debes completar los materiales antes de presentar la evaluación."
       );
       return;
     }
@@ -2355,8 +2355,20 @@ async function cargarAvanceCurso(cursoId) {
       {cursosFiltrados.length === 0 && (
         <div className="empty-chart">
           <div>
-            <strong>Sin cursos para mostrar</strong>
-            <p>No hay cursos que coincidan con los filtros seleccionados.</p>
+            {usuarioActivo?.rol === "Empleado" && cursos.length === 0 ? (
+              <>
+                <strong>No tienes cursos asignados</strong>
+                <p>
+                  Actualmente no tienes cursos asignados. Cuando se te asigne uno,
+                  aparecerá disponible en esta sección.
+                </p>
+              </>
+            ) : (
+              <>
+                <strong>Sin cursos para mostrar</strong>
+                <p>No hay cursos que coincidan con los filtros seleccionados.</p>
+              </>
+            )}
           </div>
         </div>
       )}

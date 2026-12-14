@@ -2215,9 +2215,10 @@ app.post('/api/usuarios', async (req, res) => {
     fecha_ingreso,
   } = req.body;
 
-  if (!nombre || !correo || !password || !rol || !area) {
+  if (!nombre || !correo || !password || !rol || !area || !cargo || !pais) {
     return res.status(400).json({
-      message: 'Nombre, correo, contraseña, rol y área son obligatorios.',
+      message:
+        'Nombre, correo, contraseña, rol, área, cargo y país son obligatorios.',
     });
   }
 
@@ -2258,8 +2259,8 @@ app.post('/api/usuarios', async (req, res) => {
       passwordHash,
       rol,
       area,
-      cargo || null,
-      pais || 'Colombia',
+      cargo.trim(),
+      pais.trim(),
       estado || 'Activo',
       fecha_ingreso || null,
     ];
@@ -2555,8 +2556,8 @@ app.put('/api/usuarios/:id', (req, res) => {
         correo.trim(),
         rol,
         area,
-        cargo || null,
-        pais || 'Colombia',
+        cargo.trim(),
+        pais.trim(),
         estado,
         id,
       ];
@@ -3782,6 +3783,18 @@ app.get('/api/avances/visibles', (req, res) => {
         a.estado,
         a.materiales_revisados,
         a.evaluacion_presentada,
+
+        (
+          SELECT re.puntaje
+          FROM resultados_evaluacion re
+          INNER JOIN evaluaciones e
+            ON re.evaluacion_id = e.id
+          WHERE re.usuario_id = a.usuario_id
+            AND e.curso_id = a.curso_id
+          ORDER BY re.id DESC
+          LIMIT 1
+        ) AS ultimo_puntaje,
+
         a.fecha_actualizacion,
         a.fecha_limite,
         CASE

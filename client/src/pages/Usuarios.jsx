@@ -187,18 +187,24 @@ function Usuarios() {
     e.preventDefault();
 
     const nombreLimpio = formUsuario.nombre.trim();
-    const correoLimpio = formUsuario.correo.trim();
+  const correoLimpio = formUsuario.correo.trim();
+  const cargoLimpio = formUsuario.cargo.trim();
+  const paisLimpio = formUsuario.pais.trim();
 
-    if (
-      !nombreLimpio ||
-      !correoLimpio ||
-      !formUsuario.password ||
-      !formUsuario.rol ||
-      !formUsuario.area
-    ) {
-      setError("Debe completar nombre, correo, contraseña, rol y área.");
-      return;
-    }
+  if (
+    !nombreLimpio ||
+    !correoLimpio ||
+    !formUsuario.password ||
+    !formUsuario.rol ||
+    !formUsuario.area ||
+    !cargoLimpio ||
+    !paisLimpio
+  ) {
+    setError(
+      "Debe completar nombre, correo, contraseña, rol, área, cargo y país."
+    );
+    return;
+  }
 
     if (usuarioActivo?.rol === "Admin" && formUsuario.rol === "Super Admin") {
       setError("Un administrador no puede crear usuarios Super Admin.");
@@ -213,6 +219,8 @@ function Usuarios() {
         ...formUsuario,
         nombre: nombreLimpio,
         correo: correoLimpio,
+        cargo: cargoLimpio,
+        pais: paisLimpio,
       });
 
       await recargarUsuarios();
@@ -664,6 +672,7 @@ function Usuarios() {
                   placeholder="Cargo"
                   value={formUsuario.cargo}
                   onChange={handleChange}
+                  required
                 />
               </div>
 
@@ -675,6 +684,7 @@ function Usuarios() {
                   placeholder="País"
                   value={formUsuario.pais}
                   onChange={handleChange}
+                  required
                 />
               </div>
 

@@ -396,6 +396,7 @@ function Avances() {
                 <th>Área curso</th>
                 <th>Estado</th>
                 <th>Avance</th>
+                <th>Último puntaje</th>
                 <th>Materiales</th>
                 <th>Evaluación</th>
                 <th>Fecha límite</th>
@@ -448,6 +449,15 @@ function Avances() {
                         />
                       </div>
                     </div>
+                  </td>
+
+                  <td>
+                    {avance.ultimo_puntaje !== null &&
+                    avance.ultimo_puntaje !== undefined ? (
+                      <strong>{Number(avance.ultimo_puntaje).toFixed(2)}%</strong>
+                    ) : (
+                      <span>Sin intento</span>
+                    )}
                   </td>
 
                   <td>
